@@ -1,14 +1,23 @@
 # Stack and Decision Boundaries
 
 ## Fixed stack
-- Backend: FastAPI, SQLAlchemy 2.0, Alembic, PostgreSQL, pytest, ruff, mypy
+- Backend: FastAPI, LangGraph, SQLAlchemy 2.0, Alembic, PostgreSQL, pytest, ruff, mypy
 - Frontend: Next.js (App Router), TypeScript, TanStack Query, Zod, React Hook Form
 - Infra: Docker Compose (local), containerized services
 
+## Default architecture
+- Universal agent graph with:
+  - ReAct-style orchestrator
+  - Schema-Guided Reasoning (SGR) planning schemas for orchestration
+  - Configurable LLM runtime (`mock` default, `openai` optional)
+  - MCP-style tool gateway (default `think` tool)
+  - Generating subagent nodes
+- Reference: `docs/architecture/universal-agent.md`
+
 ## Core Codex scenarios
-1. MVP build from template with approval-gated UX/CJM decisions.
-2. Autonomous feature delivery for small/large features.
-3. Review/debug/refactor loops with strict quality gates.
+1. Build or extend the universal-agent graph from template.
+2. Add agent capabilities (tools/subagents/orchestration) with autonomous delivery.
+3. Review/debug/refactor agent loops with strict quality gates.
 
 ## Important decisions (approval required)
 - Authentication UX and account lifecycle.
@@ -18,9 +27,9 @@
 - Pricing/paywall/plan presentation behavior.
 
 ## Autonomous decisions (Codex can execute)
-- Internal architecture, code structure, and refactoring.
+- Internal architecture and refactoring of agent/runtime modules.
 - Testing strategy and quality-gate implementation.
-- Performance tuning and dev tooling setup.
+- MCP connector internals and tool wiring.
 - Infrastructure scripts and local automation.
 
 ## Decision gate protocol

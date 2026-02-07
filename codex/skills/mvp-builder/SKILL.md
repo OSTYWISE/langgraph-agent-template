@@ -1,15 +1,15 @@
-# Skill: MVP Builder
+# Skill: Universal-Agent MVP Builder
 
 ## Trigger
-Use when starting a new app implementation from template.
+Use when starting a new agent implementation from this template.
 
 ## Procedure
 1. Read requirements and classify approval-gated UX decisions.
-2. For each gated decision, request explicit user choice with 2-3 options.
+2. Confirm orchestrator/tool/subagent changes needed.
 3. Implement approved backend and frontend flows.
-4. Add tests for business logic and API contracts.
+4. Add tests for graph routing, tool usage, and API contracts.
 5. Run full quality gates and report results.
 
 ## Expected output
-- Working MVP slice with tests.
+- Working universal-agent MVP slice with tests.
 - Decision log for all approved UX/CJM choices.

@@ -1,6 +1,6 @@
 # Skills
 
-This folder contains repeatable Codex execution playbooks.
+This folder contains repeatable Codex execution playbooks for universal-agent development.
 
 ## Available skills
 - `mvp-builder/SKILL.md`

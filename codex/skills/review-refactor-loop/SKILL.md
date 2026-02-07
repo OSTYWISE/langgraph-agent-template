@@ -1,4 +1,4 @@
-# Skill: Review Refactor Loop
+# Skill: Universal-Agent Review Refactor Loop
 
 ## Trigger
 Use for bugfixing, code review findings, and maintainability cleanup.

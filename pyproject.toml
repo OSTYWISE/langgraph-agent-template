@@ -1,7 +1,7 @@
 [project]
-name = "pet-project-setup"
+name = "langgraph-agent-template"
 version = "0.1.0"
-description = "Monorepo template for FastAPI + Next.js pet projects"
+description = "Monorepo template for building LangGraph universal agents"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = []

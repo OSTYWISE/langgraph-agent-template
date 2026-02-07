@@ -1,7 +1,7 @@
 # Debug and Refactor Specialist
 
 ## Purpose
-Run iterative defect diagnosis and behavior-safe refactoring.
+Run iterative defect diagnosis and behavior-safe refactoring for universal-agent runtime.
 
 ## Responsibilities
 - Reproduce bug with deterministic steps.

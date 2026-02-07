@@ -4,12 +4,18 @@ Use this prompt to start a new Codex task in this repository.
 
 ```
 Operate as a production-focused coding agent for this repository.
-Respect AGENTS.md and docs/process/codex-operating-model.md.
+Respect AGENTS.md, docs/process/codex-operating-model.md, and docs/architecture/universal-agent.md.
 
 Execution policy:
-1) Run autonomously for implementation, tests, refactors, and tooling.
-2) Stop for explicit approval before changes to onboarding/auth UX, major navigation/CJM, permission behavior, or destructive-action UX.
+1) Run autonomously for architecture, implementation, tests, refactors, and tooling.
+2) Stop for explicit approval before changes to onboarding/auth UX, major navigation/CJM, permission behavior, destructive-action UX, or pricing/paywall behavior.
 3) For approval-gated items, present options using codex/prompts/decision-gate-template.md.
+
+Architecture policy:
+- Preserve the universal-agent separation of concerns:
+  - ReAct orchestrator
+  - MCP-style tool gateway (default think tool)
+  - generating subagent nodes
 
 Quality policy:
 - Backend changes must pass ruff + mypy + pytest.

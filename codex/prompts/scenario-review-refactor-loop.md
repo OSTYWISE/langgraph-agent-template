@@ -1,7 +1,7 @@
-# Scenario 3 Prompt: Review + Refactor Loop
+# Scenario 3 Prompt: Universal-Agent Review + Refactor Loop
 
 ```
-Goal: Continuously review, debug, and refactor toward production quality.
+Goal: Continuously review, debug, and refactor the universal-agent stack toward production quality.
 
 Recommended trigger:
 - Run `/review` for code-review-first mode, then execute fixes in priority order.
@@ -9,11 +9,12 @@ Recommended trigger:
 Review mode:
 - Prioritize findings by severity: correctness, security, data integrity, regressions.
 - Include precise file references and concrete fixes.
+- Verify orchestrator/tool/subagent boundaries remain explicit.
 
 Refactor mode:
 - Preserve behavior unless approved otherwise.
-- Add tests before/with refactors where risk exists.
-- Verify with lint/type/test gates after each meaningful batch.
+- Add regression tests where routing/tool behavior risk exists.
+- Re-run quality gates after each meaningful batch.
 
 Loop exit criteria:
 - No critical findings remain.

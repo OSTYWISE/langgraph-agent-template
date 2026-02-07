@@ -2,7 +2,9 @@
 
 ## Project Structure & Ownership
 - `backend/` is the Python API service.
-- `frontend/` is the Next.js web app.
+- `backend/app/agents/universal/agents.py` is the universal-agent service entrypoint.
+- `backend/app/agents/universal/core/` contains graph, models, enums, prompts, LLM adapters, orchestrator, SGR schemas, tools, and utils.
+- `frontend/` is the Next.js web app and agent playground.
 - `infra/` contains local Docker Compose setup.
 - `docs/` contains architecture, policy, and process docs.
 - `codex/` contains Codex prompts, subagent templates, and skill playbooks.
@@ -10,8 +12,12 @@
 ## Commands
 - `make setup`: install backend/frontend deps and git hooks.
 - `make backend-dev`: run FastAPI dev server.
+- `make backend-agent-smoke`: run sample POST request against the universal-agent endpoint.
 - `make frontend-dev`: run Next.js dev server.
 - `make compose-up`: run postgres + backend + frontend in Docker.
+- `make compose-down`: stop local Docker stack.
+- `make backend-test`: run backend pytest suite.
+- `make frontend-test`: run frontend vitest suite.
 - `make check`: run full quality gates locally.
 
 ## Quality Gates
@@ -28,6 +34,7 @@
 
 ## Codex Operating Rules
 - Follow `docs/process/codex-operating-model.md`.
+- Follow `docs/architecture/universal-agent.md` for default agent structure.
 - Use prompts from `codex/prompts/` for standard scenarios.
 - Use role templates from `codex/subagents/` and skills from `codex/skills/`.
 - Use `codex/scripts/install_local_skills.sh` to link local skills into `$CODEX_HOME/skills` when needed.

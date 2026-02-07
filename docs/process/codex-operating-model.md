@@ -1,17 +1,18 @@
 # Codex Operating Model
 
 ## Objective
-Deliver production-quality code with high autonomy while preserving explicit human control over critical UX decisions.
+Deliver production-quality universal-agent code with high autonomy while preserving explicit human control over critical UX decisions.
 
 ## Design preference (SOLID-lite)
 - Use SOLID principles as a default design direction.
 - Prioritize SRP and clear module boundaries for maintainability.
-- Use dependency inversion at external boundaries (DB, HTTP clients, third-party services).
+- Use dependency inversion at external boundaries (DB, HTTP clients, MCP connectors, third-party services).
 - Stay pragmatic: avoid unnecessary interfaces/abstractions when complexity is low.
 
 ## Execution phases
 1. Context intake
 - Read relevant files and constraints.
+- Confirm alignment with `docs/architecture/universal-agent.md`.
 - Surface assumptions.
 
 2. Decision-gate check
@@ -21,6 +22,12 @@ Deliver production-quality code with high autonomy while preserving explicit hum
 3. Plan and implement
 - Break work into thin vertical slices.
 - Implement with tests and strict typing.
+- Preserve universal-agent separation of concerns:
+  - orchestrator
+  - SGR schemas and prompt pack
+  - LLM runtime adapter
+  - tools/MCP gateway
+  - generating nodes
 
 4. Verify
 - Backend: `ruff`, `mypy`, `pytest`.
@@ -35,7 +42,7 @@ Deliver production-quality code with high autonomy while preserving explicit hum
 - Unit/integration tests added for changed logic.
 - Quality gates pass locally and in CI.
 - Docs updated (`README.md`, `AGENTS.md`, affected docs).
-- Architecture is reasonably aligned with SOLID principles for the scope of the change.
+- Architecture remains aligned with the universal-agent model unless explicitly approved otherwise.
 
 ## Escalation policy
 - Block and ask only when approval-gated decisions or missing product constraints prevent correct implementation.

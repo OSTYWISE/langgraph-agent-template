@@ -1,12 +1,12 @@
 services:
   postgres:
     image: postgres:17
-    container_name: pet_project_postgres
+    container_name: langgraph_agent_postgres
     restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: pet_project
+      POSTGRES_DB: langgraph_agent
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
@@ -16,14 +16,15 @@ services:
     build:
       context: ../backend
       dockerfile: Dockerfile
-    container_name: pet_project_backend
+    container_name: langgraph_agent_backend
     restart: unless-stopped
     environment:
-      APP_NAME: Pet Project API
+      APP_NAME: LangGraph Universal Agent API
       APP_VERSION: 0.1.0
       ENVIRONMENT: docker
-      DATABASE_URL: postgresql+psycopg://postgres:postgres@postgres:5432/pet_project
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@postgres:5432/langgraph_agent
       CORS_ORIGINS: http://localhost:3000
+      UNIVERSAL_AGENT_MAX_STEPS: 4
     depends_on:
       - postgres
     ports:
@@ -33,7 +34,7 @@ services:
     build:
       context: ../frontend
       dockerfile: Dockerfile
-    container_name: pet_project_frontend
+    container_name: langgraph_agent_frontend
     restart: unless-stopped
     environment:
       NEXT_PUBLIC_API_URL: http://backend:8000

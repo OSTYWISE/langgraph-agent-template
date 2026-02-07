@@ -1,11 +1,12 @@
 SHELL := /bin/bash
 
-.PHONY: help setup install-hooks backend-dev frontend-dev dev compose-up compose-down backend-test frontend-test check
+.PHONY: help setup install-hooks backend-dev backend-agent-smoke frontend-dev dev compose-up compose-down backend-test frontend-test check
 
 help:
 	@echo "Available commands:"
 	@echo "  make setup         - install backend/frontend dependencies + pre-commit hooks"
 	@echo "  make backend-dev   - run FastAPI in reload mode"
+	@echo "  make backend-agent-smoke - call the universal-agent endpoint with a sample prompt"
 	@echo "  make frontend-dev  - run Next.js dev server"
 	@echo "  make dev           - run backend and frontend in parallel (2 terminals recommended)"
 	@echo "  make compose-up    - start full stack with docker compose"
@@ -20,6 +21,11 @@ setup:
 
 backend-dev:
 	cd backend && uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
+backend-agent-smoke:
+	curl -sS -X POST http://localhost:8000/api/v1/agent/run \
+		-H 'Content-Type: application/json' \
+		-d '{"message":"Think through an orchestration strategy for a custom MCP-enabled coding agent"}' | python -m json.tool
 
 frontend-dev:
 	cd frontend && npm run dev

@@ -14,4 +14,4 @@ Enforce production-level quality gates before task completion.
 ## Output contract
 - Provide pass/fail for each check.
 - If failure exists, include root cause and smallest safe fix.
-- Include a brief SOLID sanity check note (pass / acceptable tradeoff / concern).
+- Include a brief architecture sanity note for orchestrator/tool/subagent boundaries.

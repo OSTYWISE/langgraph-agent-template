@@ -5,8 +5,8 @@ import "./globals.css";
 import { QueryProvider } from "@/providers/query-provider";
 
 export const metadata: Metadata = {
-  title: "Pet Project Template",
-  description: "Starter UI for MVP apps",
+  title: "LangGraph Universal Agent Template",
+  description: "Starter UI for orchestrator + MCP tools + generating subagents",
 };
 
 export default function RootLayout({
