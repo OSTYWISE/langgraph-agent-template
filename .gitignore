@@ -1,0 +1,34 @@
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / Next
+node_modules/
+.next/
+out/
+coverage/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Virtual env and local env
+.venv/
+.env
+.env.*
+!.env.example
+
+# Notebook scratch
+test.ipynb

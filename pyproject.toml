@@ -1,0 +1,12 @@
+[project]
+name = "pet-project-setup"
+version = "0.1.0"
+description = "Monorepo template for FastAPI + Next.js pet projects"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.1.0",
+]

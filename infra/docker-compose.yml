@@ -1,0 +1,46 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: pet_project_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: pet_project
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: pet_project_backend
+    restart: unless-stopped
+    environment:
+      APP_NAME: Pet Project API
+      APP_VERSION: 0.1.0
+      ENVIRONMENT: docker
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@postgres:5432/pet_project
+      CORS_ORIGINS: http://localhost:3000
+    depends_on:
+      - postgres
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    container_name: pet_project_frontend
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_URL: http://backend:8000
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+
+volumes:
+  postgres_data:

@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f4f6fb;
+  --foreground: #111827;
+}
+
+body {
+  margin: 0;
+  color: var(--foreground);
+  background: radial-gradient(circle at top right, #dbeafe, transparent 50%), var(--background);
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+}
